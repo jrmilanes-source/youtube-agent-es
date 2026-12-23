@@ -1,0 +1,22 @@
+{
+  "name": "youtube-agent-es",
+  "description": "Once skills para llevar un canal de YouTube, con herramientas que entienden español e inglés: guiones y ganchos puntuados, títulos y miniaturas, edición, capítulos, retención, Shorts, SEO, comentarios, plan semanal, auditoría y tendencias. Adaptación del paquete youtube-agent de Jake Schincariol (MIT).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill",
+  "repository": "https://github.com/Jakeschincariol/youtube-agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "shorts",
+    "retention",
+    "thumbnails",
+    "titles",
+    "content",
+    "video",
+    "seo"
+  ]
+}
