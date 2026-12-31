@@ -1,2 +1,3 @@
-*.bat text eol=crlf
+# El .bat se guarda tal cual, con los finales de línea de Windows, para que valga también al descargar el ZIP
+*.bat -text
 *.sh text eol=lf
