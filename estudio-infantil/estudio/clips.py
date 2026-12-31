@@ -2,7 +2,8 @@
 
 Se usa cuando hay `clips/clips.json` junto a la aplicación o en su carpeta de datos:
     {"nombre": "Nombre del canal", "clips": [{"archivo": "bano/pompas.mp4", "temas": "burbuj espuma", "comodin": false}]}
-`temas` son comienzos de palabra de la letra que piden ese clip; un `comodin` sirve para cualquier canción.
+`temas` son comienzos de palabra de la letra que piden ese clip; un `comodin` sirve para cualquier canción; con `solo`,
+el clip se usa únicamente si la canción habla de eso (la nieve no sale en una canción de verano).
 """
 import json
 import math
@@ -25,7 +26,7 @@ def biblioteca():
         clips = [c for c in datos["clips"] if (CARPETA / c["archivo"]).is_file()]
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if sum(bool(c.get("comodin")) for c in clips) < 3:
+    if sum(bool(c.get("comodin")) and not c.get("solo") for c in clips) < 3:
         return None  # con menos no se puede ilustrar una canción cualquiera
     return {"nombre": datos.get("nombre", ""), "clips": clips}
 
@@ -57,8 +58,15 @@ def cortes(duracion, bpm, primero, maximo):
     return salida
 
 
+def permitidos(titulo, lineas, clips):
+    toda = set(palabras(titulo)).union(*(palabras(l["texto"]) for l in lineas))
+    return [c for c in clips if not c.get("solo") or any(_coincide(p, k) for p in toda for k in c["solo"].split())]
+
+
 def elegir(titulo, lineas, tiempos, duracion, clips):
     """Un clip por corte: el que pida la letra de ese momento, sin repetir los últimos."""
+    clips = permitidos(titulo, lineas, clips)
+
     def puntos(c, ps):
         claves = c.get("temas", "").split()
         return sum(any(_coincide(p, k) for k in claves) for p in set(ps))
@@ -93,7 +101,7 @@ def portada(proyecto, lineas, clips, usados):
     def nota(c):
         claves = c.get("temas", "").split()
         return (sum(any(_coincide(p, k) for k in claves) for p in toda), bool(c.get("portada")), c["archivo"] in usados)
-    return max(clips, key=nota)["archivo"]
+    return max(permitidos(proyecto["titulo"], lineas, clips), key=nota)["archivo"]
 
 
 # ---------- letra ----------

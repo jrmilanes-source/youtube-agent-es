@@ -175,7 +175,7 @@ function marcha(tipo,n){
   const a=estado.actual; if(!a||a.id!==abierta||a.tipo!==tipo||a.n!==n)return null;
   if(a.fase==="motor")return{p:estado.descarga||0,t:`Descargando la IA musical (solo esta vez): ${estado.descarga||0} %`};
   const t={cancion:"Componiendo y cantando",escuchar:"Comprobando la letra",video:"Montando el vídeo"}[a.fase];
-  return{p:a.avance,t:`${t}. Quedan unos ${rato(a.quedan)}`};
+  return{p:a.avance,t:a.quedan>5?`${t}. Quedan unos ${rato(a.quedan)}`:`${t}. Está tardando algo más de lo previsto`};
 }
 const barra=m=>`<div class="barra" role="progressbar" aria-valuenow="${m.p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${m.p}%"></i></div><small>${esc(m.t)}</small>`;
 function pintar(p){

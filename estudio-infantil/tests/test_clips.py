@@ -41,6 +41,13 @@ class Elegir(unittest.TestCase):
         self.assertNotIn("navidad.mp4", usados)
         self.assertTrue(all(x != y for x, y in zip(usados, usados[1:])))
 
+    def test_lo_de_temporada_solo_sale_en_su_temporada(self):
+        nieve = {"archivo": "nieve.mp4", "temas": "perr corre", "solo": "nieve navidad"}
+        def usados(texto):
+            return [n for n, _ in clips.elegir("x", [linea(texto, 0, 4)], [0, 4], 8, [*CLIPS[:3], nieve])]
+        self.assertNotIn("nieve.mp4", usados("mi perro corre mucho"))
+        self.assertIn("nieve.mp4", usados("mi perro corre en la nieve"))
+
     def test_un_clip_repetido_cambia_de_encuadre(self):
         e = clips.elegir("x", [], list(range(0, 40, 4)), 40, CLIPS)
         self.assertEqual(len(set(e[:9])), 9)

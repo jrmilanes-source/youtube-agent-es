@@ -19,12 +19,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Abrir la aplicación como lo haría una persona
         run: |
-          $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', '"Abrir Estudio Infantil.bat" --sin-navegador' -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\salida.txt" -RedirectStandardError "$env:RUNNER_TEMP\errores.txt"
-          foreach ($i in 1..300) {
-            try { Invoke-RestMethod http://127.0.0.1:8765/api/estado | ConvertTo-Json; $ok = $true; break } catch { Start-Sleep 3 }
-            if ($p.HasExited) { break }
+          $t = $env:RUNNER_TEMP; New-Item "$t\vacio.txt" | Out-Null
+          $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', '"Abrir Estudio Infantil.bat" --sin-navegador' -PassThru -RedirectStandardInput "$t\vacio.txt" -RedirectStandardOutput "$t\salida.txt" -RedirectStandardError "$t\errores.txt"
+          $fin = (Get-Date).AddMinutes(15)
+          while ((Get-Date) -lt $fin -and -not $ok -and -not $p.HasExited) {
+            Start-Sleep 10
+            try { Invoke-RestMethod http://127.0.0.1:8765/api/estado -TimeoutSec 5 | ConvertTo-Json; $ok = $true } catch { }
           }
-          Get-Content "$env:RUNNER_TEMP\salida.txt", "$env:RUNNER_TEMP\errores.txt" -Tail 40
+          "Tiempo: $((Get-Date) - $p.StartTime)"
+          Get-Content "$t\salida.txt", "$t\errores.txt" -Tail 60
           if (-not $ok) { exit 1 }
       - name: Pruebas
         run: |

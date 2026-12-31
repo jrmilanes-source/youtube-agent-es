@@ -20,7 +20,7 @@ En Mac o Linux, con [uv](https://docs.astral.sh/uv/) instalado: `./abrir.sh`.
 3. Pulsa «Hacer el vídeo» y descárgalo con la miniatura, el título, la descripción y las etiquetas.
 4. Súbelo tú a YouTube y marca «contenido creado para niños». Repasa antes la canción: a veces la IA se come una palabra.
 
-En un procesador de 4 núcleos, una canción de 2 minutos tarda unos 7 y su vídeo unos 3.
+En un procesador de 4 núcleos, una canción de 2 minutos tarda unos 10 y su vídeo entre 1 y 3.
 
 ## Tus personajes
 
@@ -34,7 +34,8 @@ cortados al compás y eligiendo el que va con cada verso. Si no la hay, salen an
 ]}
 ```
 
-`temas` son comienzos de palabra que piden ese clip; los `comodin` (al menos tres) valen para cualquier canción.
+`temas` son comienzos de palabra que piden ese clip; los `comodin` (al menos tres) valen para cualquier canción. Con
+`"solo": "navidad nieve"`, el clip se usa únicamente en canciones que hablen de eso.
 Los clips van en 16:9 y duran al menos 2,5 segundos. Esa carpeta no se sube al repositorio.
 
 ## Con qué está hecho
