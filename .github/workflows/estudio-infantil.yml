@@ -17,7 +17,7 @@ jobs:
         working-directory: estudio-infantil
     steps:
       - uses: actions/checkout@v4
-      - name: Abrir la aplicación como lo haría una persona
+      - name: Abrir la aplicación y crear una canción y su vídeo
         run: |
           $t = $env:RUNNER_TEMP; New-Item "$t\vacio.txt" | Out-Null
           $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', '"Abrir Estudio Infantil.bat" --sin-navegador' -PassThru -RedirectStandardInput "$t\vacio.txt" -RedirectStandardOutput "$t\salida.txt" -RedirectStandardError "$t\errores.txt"
@@ -29,17 +29,17 @@ jobs:
           "Tiempo: $((Get-Date) - $p.StartTime)"
           Get-Content "$t\salida.txt", "$t\errores.txt" -Tail 60
           if (-not $ok) { exit 1 }
-      - name: Pruebas
-        run: |
+          # En el mismo paso: al terminar un paso, GitHub cierra los programas que abrió
           $env:PYTHONUTF8 = 1
-          & "$env:LOCALAPPDATA\EstudioInfantil\entorno\Scripts\python.exe" -m unittest discover -s tests
-      - name: Crear una canción y su vídeo
-        run: |
-          $env:PYTHONUTF8 = 1
-          & "$env:LOCALAPPDATA\EstudioInfantil\entorno\Scripts\python.exe" tests/prueba_completa.py "$env:RUNNER_TEMP\resultado"
-          $c = $LASTEXITCODE
-          if ($c) { Get-Content "$env:LOCALAPPDATA\EstudioInfantil\datos\ultimo-error.txt" -ErrorAction SilentlyContinue }
-          exit $c
+          $py = "$env:LOCALAPPDATA\EstudioInfantil\entorno\Scripts\python.exe"
+          & $py -m unittest discover -s tests
+          if ($LASTEXITCODE) { exit 1 }
+          & $py tests/prueba_completa.py "$t\resultado"
+          if ($LASTEXITCODE) {
+            Get-Content "$env:LOCALAPPDATA\EstudioInfantil\datos\ultimo-error.txt" -ErrorAction SilentlyContinue
+            Get-Content "$t\salida.txt", "$t\errores.txt" -Tail 30
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

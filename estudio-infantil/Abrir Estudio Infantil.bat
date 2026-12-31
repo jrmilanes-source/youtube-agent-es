@@ -34,7 +34,7 @@ if not exist "%CASA%\uv\uv.exe" (
   del "%CASA%\uv\uv.zip"
 )
 if not exist "%CASA%\uv\uv.exe" goto fallo
-if not exist "%PY%" "%CASA%\uv\uv.exe" venv --clear --python 3.12 "%CASA%\entorno" || goto fallo
+if not exist "%PY%" "%CASA%\uv\uv.exe" venv --clear --managed-python --python 3.12 "%CASA%\entorno" || goto fallo
 "%CASA%\uv\uv.exe" pip install --python "%PY%" -r requirements.txt || goto fallo
 copy /y requirements.txt "%CASA%\instalado.txt" >nul
 rmdir /s /q "%CASA%\cache" >nul 2>&1
