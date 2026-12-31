@@ -39,7 +39,7 @@ copy /y requirements.txt "%CASA%\instalado.txt" >nul
 rmdir /s /q "%CASA%\cache" >nul 2>&1
 
 :abrir
-"%PY%" -m estudio
+"%PY%" -m estudio %*
 if errorlevel 1 goto fallo
 exit /b 0
 

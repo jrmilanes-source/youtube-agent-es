@@ -1,0 +1,45 @@
+name: Estudio Infantil en Windows
+on:
+  push:
+    paths: ["estudio-infantil/**", ".github/workflows/estudio-infantil.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: estudio-infantil
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir la aplicación como lo haría una persona
+        run: |
+          $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', '"Abrir Estudio Infantil.bat" --sin-navegador' -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\salida.txt" -RedirectStandardError "$env:RUNNER_TEMP\errores.txt"
+          foreach ($i in 1..300) {
+            try { Invoke-RestMethod http://127.0.0.1:8765/api/estado | ConvertTo-Json; $ok = $true; break } catch { Start-Sleep 3 }
+            if ($p.HasExited) { break }
+          }
+          Get-Content "$env:RUNNER_TEMP\salida.txt", "$env:RUNNER_TEMP\errores.txt" -Tail 40
+          if (-not $ok) { exit 1 }
+      - name: Pruebas
+        run: |
+          $env:PYTHONUTF8 = 1
+          & "$env:LOCALAPPDATA\EstudioInfantil\entorno\Scripts\python.exe" -m unittest discover -s tests
+      - name: Crear una canción y su vídeo
+        run: |
+          $env:PYTHONUTF8 = 1
+          & "$env:LOCALAPPDATA\EstudioInfantil\entorno\Scripts\python.exe" tests/prueba_completa.py "$env:RUNNER_TEMP\resultado"
+          $c = $LASTEXITCODE
+          if ($c) { Get-Content "$env:LOCALAPPDATA\EstudioInfantil\datos\ultimo-error.txt" -ErrorAction SilentlyContinue }
+          exit $c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado
+          path: ${{ runner.temp }}/resultado
+          retention-days: 3
