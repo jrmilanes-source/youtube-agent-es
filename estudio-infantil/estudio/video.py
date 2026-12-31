@@ -254,7 +254,11 @@ def miniatura_clips(titulo, archivo, ruta):
     im = skia.Image.MakeFromEncoded(datos)
     c.drawImageRect(im, skia.Rect.MakeWH(1280, 720), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
     c.scale(1280 / d.W, 720 / d.H)
-    Pelicula.rotulo_titulo(c, titulo, d.W / 2, 900, 235, 1800)
+    # Pegado abajo para no tapar las caras: en una línea si cabe grande y, si no, en dos más pequeñas
+    filas = [titulo] if d.ajustar(titulo, 235, 1760) >= 165 else d.partir(titulo, 185, 1700)
+    tam = min(d.ajustar(f, 235 if len(filas) == 1 else 185, 1760) for f in filas)
+    for j, f in enumerate(filas):
+        d.rotulo(c, f, d.W / 2, 1000 - (len(filas) - 1 - j) * tam * 1.05, tam, ["#ffd43b", "#ffffff"][j % 2])
     s.makeImageSnapshot().save(str(ruta), skia.kJPEG)
 
 

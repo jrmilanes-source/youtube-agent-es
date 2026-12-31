@@ -53,7 +53,10 @@ class Base(unittest.TestCase):
         self.t = Falso()
 
     def quieto(self):
-        espera(lambda: not self.t.cola and self.t.actual is None)
+        def libre():
+            with self.t.cerrojo:
+                return not self.t.cola and self.t.actual is None
+        espera(libre)
 
 
 class Cola(Base):
