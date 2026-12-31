@@ -28,9 +28,10 @@ echo  No cierres esta ventana.
 echo.
 if not exist "%CASA%" mkdir "%CASA%"
 if not exist "%CASA%\uv\uv.exe" (
-  set "UV_INSTALL_DIR=%CASA%\uv"
-  set "UV_NO_MODIFY_PATH=1"
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://astral.sh/uv/install.ps1 | iex"
+  mkdir "%CASA%\uv" 2>nul
+  "%SystemRoot%\System32\curl.exe" -fL --retry 5 --ssl-revoke-best-effort -o "%CASA%\uv\uv.zip" "https://github.com/astral-sh/uv/releases/download/0.11.32/uv-x86_64-pc-windows-msvc.zip" || goto fallo
+  "%SystemRoot%\System32\tar.exe" -xf "%CASA%\uv\uv.zip" -C "%CASA%\uv" || goto fallo
+  del "%CASA%\uv\uv.zip"
 )
 if not exist "%CASA%\uv\uv.exe" goto fallo
 if not exist "%PY%" "%CASA%\uv\uv.exe" venv --python 3.12 "%CASA%\entorno" || goto fallo
