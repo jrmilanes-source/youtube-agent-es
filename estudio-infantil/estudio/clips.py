@@ -169,17 +169,17 @@ def subtitulos(titulo, nombre, lineas, duracion):
 
 # ---------- montaje ----------
 def _ejecutar(orden, carpeta, avisar=None, total=1):
-    p = subprocess.Popen(orden, cwd=carpeta, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                         encoding="utf-8", errors="replace")
     ultimas = []
-    for l in p.stdout:
-        if l.startswith("out_time_us="):
-            valor = l.split("=")[1].strip()
-            if avisar and valor.isdigit():
-                avisar(min(99, int(int(valor) / 1e4 / total)))
-        elif "=" not in l:
-            ultimas = (ultimas + [l])[-12:]
-    if p.wait():
+    with subprocess.Popen(orden, cwd=carpeta, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                          encoding="utf-8", errors="replace") as p:
+        for l in p.stdout:
+            if l.startswith("out_time_us="):
+                valor = l.split("=")[1].strip()
+                if avisar and valor.isdigit():
+                    avisar(min(99, int(int(valor) / 1e4 / total)))
+            elif "=" not in l:
+                ultimas = (ultimas + [l])[-12:]
+    if p.returncode:
         raise RuntimeError("No se pudo guardar el vídeo: " + "".join(ultimas)[-500:])
 
 

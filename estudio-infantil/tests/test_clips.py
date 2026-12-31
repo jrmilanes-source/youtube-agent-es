@@ -80,5 +80,30 @@ class Biblioteca(unittest.TestCase):
             self.assertEqual(len(clips.biblioteca()["clips"]), 4)
 
 
+class Montaje(unittest.TestCase):
+    def test_video_entero_en_una_carpeta_con_espacios_y_acentos(self):
+        import subprocess
+
+        import imageio_ffmpeg
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        with tempfile.TemporaryDirectory() as c:
+            c = Path(c) / "Niños y canción's, 1"
+            (c / "clips").mkdir(parents=True)
+            for k, x in enumerate(CLIPS[:3]):
+                subprocess.run([ff, "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=s=640x360:r=24:d=3,hue=h={k * 90}", "-pix_fmt",
+                                "yuv420p", str(c / "clips" / x["archivo"])], check=True)
+            subprocess.run([ff, "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=440:d=9", str(c / "cancion.wav")], check=True)
+            (c / "clips" / "clips.json").write_text(json.dumps({"nombre": "Ñandú", "clips": CLIPS[:3]}), "utf-8")
+            avances = []
+            with mock.patch.object(clips, "CARPETA", c / "clips"):
+                clips.montar({"titulo": "¿Qué: 'tal'?"}, c / "cancion.wav", [linea("¡Hola, niños!", 3, 5)], 112, .1, 9, c, avances.append)
+            r = subprocess.run([ff, "-hide_banner", "-i", str(c / "video.mp4")], capture_output=True).stderr.decode("utf-8", "replace")
+            self.assertRegex(r, r"Duration: 00:00:0(8\.9|9\.0)")
+            self.assertIn("1920x1080", r)
+            self.assertIn("Audio: aac", r)
+            self.assertTrue(avances)
+            self.assertEqual(sorted(p.name for p in c.iterdir()), ["cancion.wav", "clips", "video.mp4"])
+
+
 if __name__ == "__main__":
     unittest.main()
