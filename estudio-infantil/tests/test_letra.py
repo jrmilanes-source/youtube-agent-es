@@ -40,6 +40,11 @@ class Textos(unittest.TestCase):
         self.assertLessEqual(len(y["etiquetas"]), 500)
         self.assertNotRegex(y["titulo"] + y["descripcion"], "[<>]")
 
+    def test_las_etiquetas_guardan_los_acentos(self):
+        e = para_youtube("¡Un día, feliz!", "La la la")["etiquetas"].split(", ")
+        self.assertIn("un día feliz", e)
+        self.assertIn("canción infantil día", e)
+
 
 if __name__ == "__main__":
     unittest.main()

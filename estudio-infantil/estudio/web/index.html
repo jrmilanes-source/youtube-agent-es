@@ -170,7 +170,7 @@ function nueva(){
 }
 
 // ---------- una canción ----------
-const calidad=v=>v.puntuacion==null?"":v.puntuacion>=80?"Se entiende muy bien":v.puntuacion>=60?"Se entiende bien":"Hay palabras poco claras";
+const calidad=v=>v.puntuacion==null?"":v.puntuacion>=80?"Se entiende muy bien":v.puntuacion>=60?"Se entiende bien, con algún fallo":v.puntuacion>=45?"Hay palabras poco claras":"Se salta parte de la letra";
 function marcha(tipo,n){
   const a=estado.actual; if(!a||a.id!==abierta||a.tipo!==tipo||a.n!==n)return null;
   if(a.fase==="motor")return{p:estado.descarga||0,t:`Descargando la IA musical (solo esta vez): ${estado.descarga||0} %`};
