@@ -17,3 +17,8 @@ Para que escriba con tu voz, rellena `templates/voice.md` y guárdalo en `~/.cla
 git clone https://github.com/jrmilanes-source/youtube-agent-es.git
 cp -r youtube-agent-es/skills/yt-* ~/.claude/skills/
 ```
+
+## Estudio Infantil
+
+En [`estudio-infantil/`](estudio-infantil/) hay una aplicación aparte: convierte una letra en una canción infantil
+cantada y en su vídeo listo para subir. Se abre con doble clic en Windows y es gratuita.

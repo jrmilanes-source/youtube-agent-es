@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio Infantil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b1f6b'/%3E%3Cpath d='M12 22V8l12-2v13' fill='none' stroke='%23ffd43b' stroke-width='3'/%3E%3Ccircle cx='9.5' cy='22' r='3.6' fill='%23ffd43b'/%3E%3Ccircle cx='21.5' cy='19' r='3.6' fill='%23ffd43b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Baloo;src:url(/fuente.ttf);font-display:swap}
+:root{--tinta:#2c1656;--morado:#3b1f6b;--amarillo:#ffd43b;--coral:#f2564b;--azulejo:#cfe9df;--cielo:#d5ecfb;--papel:#fff;--suave:#6b5a8e;--linea:#d9d1ea;
+--estrofa:#8fd0f5;--estribillo:#ffd43b;--puente:#f79a8f}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,button,.baloo{font-family:Baloo,system-ui,sans-serif;font-weight:400}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+
+.marco{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+aside{background:var(--morado);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:22px}
+aside h1{margin:0 8px;font-size:29px;line-height:1.02;color:var(--amarillo)}
+aside h1 a{text-decoration:none}
+.nueva{display:block;text-align:center;text-decoration:none;font-family:Baloo;font-size:20px;background:var(--amarillo);color:var(--tinta);border-radius:12px;padding:9px 12px}
+.nueva:hover{background:#ffe27a}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:2px;overflow:auto}
+.lista a{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none}
+.lista a:hover{background:#ffffff1c}
+.lista a[aria-current]{background:#fff;color:var(--tinta)}
+.lista span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista small{opacity:.75;font-size:14px;align-self:center;font-variant-numeric:tabular-nums}
+.vacia{margin:0 10px;color:#d9cdf2;font-size:15px}
+
+main{padding:34px clamp(20px,4vw,60px) 70px;max-width:1240px}
+main h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 6px}
+.entrada{margin:0 0 26px;color:var(--suave);max-width:62ch}
+.taller{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start}
+.titulo{width:100%;border:0;border-bottom:4px solid var(--tinta);padding:2px 0 4px;font-family:Baloo;font-size:clamp(26px,3vw,36px);background:none;border-radius:0}
+.titulo::placeholder,textarea::placeholder{color:#8b7ca8;opacity:1}
+textarea{display:block;width:100%;min-height:430px;resize:vertical;border:0;background:var(--cielo);margin-top:16px;padding:20px 24px;border-radius:4px 4px 0 0;font-size:19px;line-height:1.62}
+
+/* La regla de 3:30: lo que ocupa cada parte de la canción */
+.regla{background:var(--cielo);border-radius:0 0 4px 4px;padding:6px 24px 16px;border-top:2px dashed #9bcbe8}
+.via{position:relative;height:34px;background:#fff;border-radius:6px;display:flex;overflow:hidden;margin-top:6px}
+.via i{display:block;height:100%;border-right:3px solid #fff;transition:width .25s;min-width:3px}
+.via .Estrofa{background:var(--estrofa)}.via .Estribillo{background:var(--estribillo)}.via .Puente{background:var(--puente)}
+.regla.larga .via i{background:var(--coral)}
+.cifras{display:flex;justify-content:space-between;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+.cifras b{font-family:Baloo;font-weight:400;font-size:19px}
+.leyenda{display:flex;gap:16px;font-size:15px;color:var(--suave)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,.rotulo{font-family:Baloo;font-size:21px;padding:0;margin-bottom:6px;display:block}
+.opcion{display:flex;gap:10px;align-items:center;padding:7px 10px;margin:0 -10px;border-radius:8px;cursor:pointer}
+.opcion:hover{background:#f2eefa}
+.opcion:has(:checked){background:var(--azulejo)}
+.opcion input{accent-color:var(--morado);width:18px;height:18px;margin:0}
+select{width:100%;padding:9px 10px;border:2px solid var(--linea);border-radius:8px;background:#fff}
+.nota{font-size:15px;color:var(--suave);margin:8px 0 0}
+.principal{font-family:Baloo,system-ui;font-size:23px;background:var(--morado);color:#fff;border-radius:12px;padding:12px 22px;width:100%}
+.principal:hover{background:#52308e}
+.principal:disabled{background:#d8d1e6;color:#66587f;cursor:not-allowed}
+.secundario{font-size:18px;border:2px solid var(--morado);border-radius:10px;padding:6px 16px;background:#fff;text-decoration:none;display:inline-block;font-family:Baloo}
+.secundario:hover{background:#f2eefa}
+.aviso{background:#ffe3df;border-left:6px solid var(--coral);padding:10px 14px;margin:14px 0;border-radius:0 6px 6px 0}
+.dato{background:var(--azulejo);padding:14px 18px;border-radius:6px;margin:0 0 26px}
+
+.versiones{display:grid;gap:0;margin:0 0 14px;padding:0;list-style:none;border-top:2px solid var(--linea)}
+.versiones li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:18px;align-items:center;padding:13px 0;border-bottom:2px solid var(--linea)}
+.versiones h3{margin:0;font-size:22px;line-height:1.1}
+.versiones small{color:var(--suave);font-size:15px;display:block}
+audio{width:100%;height:42px}
+.barra{height:12px;border-radius:6px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--coral);transition:width .6s}
+section{margin-top:44px}
+section>h3{font-size:30px;margin:0 0 12px;line-height:1.1}
+video{width:100%;max-width:900px;display:block;background:#000;border-radius:6px;aspect-ratio:16/9}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.texto{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:18px;padding:12px 0;border-top:2px solid var(--linea);align-items:start}
+.texto pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto}
+ol.pasos{padding-left:22px;max-width:66ch}
+@media(max-width:1000px){.taller{grid-template-columns:1fr}}
+@media(max-width:760px){.marco{grid-template-columns:1fr}aside{padding:16px;gap:12px}.lista{max-height:150px}.versiones li,.texto{grid-template-columns:1fr;gap:8px}textarea{min-height:300px;padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="marco">
+<aside>
+  <h1><a href="#">Estudio<br>Infantil</a></h1>
+  <a class="nueva" href="#">Nueva canción</a>
+  <nav aria-label="Mis canciones"><ul class="lista" id="lista"></ul><p class="vacia" id="vacia">Aquí irán saliendo tus canciones.</p></nav>
+</aside>
+<main id="principal"></main>
+</div>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), main=$("#principal");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reloj=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+const rato=s=>s<90?`${Math.max(5,Math.round(s/5)*5)} segundos`:`${Math.round(s/60)} minutos`;
+let inicio, estado={}, abierta=null, borrador=JSON.parse(localStorage.getItem("borrador")||"{}"), pintado="";
+
+async function api(ruta,datos){
+  let r;
+  try{r=await fetch("/api/"+ruta,datos===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(datos)})}
+  catch{throw Error("El estudio está cerrado. Vuelve a abrir «Estudio Infantil» en tu ordenador.")}
+  const j=await r.json(); if(!r.ok)throw Error(j.error||"Algo ha fallado."); return j;
+}
+function avisar(e){
+  let a=$("#aviso"); if(!a){a=document.createElement("p");a.id="aviso";a.className="aviso";a.setAttribute("role","alert");main.prepend(a)}
+  a.textContent=e.message||e; a.scrollIntoView({block:"nearest"});
+}
+const quitarAviso=()=>$("#aviso")?.remove();
+
+async function listar(){
+  const ps=await api("proyectos"); $("#vacia").hidden=ps.length>0;
+  $("#lista").innerHTML=ps.map(p=>`<li><a href="#${esc(p.id)}" ${p.id===abierta?"aria-current=page":""}><span>${esc(p.titulo)}</span><small>${p.video?.estado==="listo"?"vídeo":reloj(p.duracion)}</small></a></li>`).join("");
+}
+
+// ---------- canción nueva ----------
+function nueva(){
+  const e=inicio.estilos, b=borrador;
+  main.innerHTML=`<h2>Escribe la canción</h2>
+  <p class="entrada">Pega tu letra o elige un tema ya escrito. Deja una línea en blanco entre estrofas; lo que se repite será el estribillo.</p>
+  <form class="taller"><div>
+    <input class="titulo" name="titulo" maxlength="80" aria-label="Título" placeholder="Título de la canción" autocomplete="off">
+    <textarea name="letra" aria-label="Letra" spellcheck="true" placeholder="Una luz, dos luces, brilla el arbolito…"></textarea>
+    <div class="regla" id="regla"><div class="via" id="via" aria-hidden="true"></div>
+      <div class="cifras"><span id="dura" aria-live="polite"></span><span>máximo ${reloj(inicio.maximo)}</span></div>
+      <div class="leyenda"><span><i style="background:var(--estrofa)"></i>Estrofa</span><span><i style="background:var(--estribillo)"></i>Estribillo</span></div></div>
+  </div><div>
+    <label class="rotulo" for="tema">Tema ya escrito</label>
+    <select id="tema"><option value="">Elegir…</option>${Object.entries(inicio.plantillas).map(([k,p])=>`<option value="${esc(k)}">${esc(p.titulo)}</option>`).join("")}</select>
+    <p class="nota">Puedes cambiar lo que quieras después.</p><br>
+    <fieldset><legend>Música</legend>${Object.entries(e).map(([k,n],i)=>`<label class="opcion"><input type="radio" name="estilo" value="${esc(k)}" ${(b.estilo||Object.keys(e)[0])===k?"checked":""}>${esc(n)}</label>`).join("")}</fieldset>
+    <fieldset><legend>Versiones para elegir</legend>${[1,2,3].map(n=>`<label class="opcion"><input type="radio" name="versiones" value="${n}" ${(b.versiones||2)==n?"checked":""}>${n===1?"Una":n===2?"Dos":"Tres"}</label>`).join("")}
+    <p class="nota">Cada una se canta distinta. Con dos sueles acertar.</p></fieldset>
+    <button class="principal" disabled>Crear la canción</button>
+    <p class="nota" id="falta"></p>
+  </div></form>`;
+  const f=$("form"); f.titulo.value=b.titulo||""; f.letra.value=b.letra||"";
+  let espera, turno=0;
+  const datos=()=>({titulo:f.titulo.value,letra:f.letra.value,estilo:f.estilo.value,versiones:+f.versiones.value});
+  const revisar=async()=>{
+    borrador=datos(); localStorage.setItem("borrador",JSON.stringify(borrador));
+    const yo=++turno; let r; try{r=await api("revisar",borrador)}catch(x){return avisar(x)}
+    if(yo!==turno||!f.isConnected)return; quitarAviso();
+    const largo=Math.max(inicio.maximo,r.segundos), n=r.partes.reduce((a,p)=>a+p.lineas.length,0)||1;
+    $("#via").innerHTML=r.partes.map(p=>`<i class="${p.tipo}" style="width:${100*r.segundos/largo*p.lineas.length/n}%"></i>`).join("");
+    const pasa=r.partes.length>0&&!!r.aviso; $("#regla").classList.toggle("larga",pasa);
+    $("#dura").innerHTML=r.partes.length?`Dura unos <b>${reloj(r.segundos)}</b>${pasa?`, sobran <b>${reloj(r.segundos-inicio.maximo)}</b>`:""}`:"Aquí verás cuánto dura";
+    $("#falta").textContent=pasa?r.aviso:!r.partes.length?"Falta la letra.":!borrador.titulo.trim()?"Falta el título.":"";
+    $(".principal").disabled=!r.partes.length||!!r.aviso||!borrador.titulo.trim();
+  };
+  f.addEventListener("input",()=>{clearTimeout(espera);espera=setTimeout(revisar,250)});
+  $("#tema").addEventListener("change",x=>{
+    const p=inicio.plantillas[x.target.value]; if(!p)return;
+    const propia=f.letra.value.trim()&&!Object.values(inicio.plantillas).some(q=>q.letra===f.letra.value);
+    if(propia&&!confirm("Se va a cambiar la letra que tienes escrita. ¿Seguir?")){x.target.value="";return}
+    f.titulo.value=p.titulo; f.letra.value=p.letra; revisar();
+  });
+  f.addEventListener("submit",async x=>{x.preventDefault(); const b=$(".principal"); b.disabled=true;
+    try{const p=await api("proyectos",datos()); borrador={estilo:borrador.estilo,versiones:borrador.versiones}; localStorage.setItem("borrador",JSON.stringify(borrador)); location.hash=p.id}
+    catch(e){avisar(e); b.disabled=false}});
+  revisar();
+}
+
+// ---------- una canción ----------
+const calidad=v=>v.puntuacion==null?"":v.puntuacion>=80?"Se entiende muy bien":v.puntuacion>=60?"Se entiende bien":"Hay palabras poco claras";
+function marcha(tipo,n){
+  const a=estado.actual; if(!a||a.id!==abierta||a.tipo!==tipo||a.n!==n)return null;
+  if(a.fase==="motor")return{p:estado.descarga||0,t:`Descargando la IA musical (solo esta vez): ${estado.descarga||0} %`};
+  const t={cancion:"Componiendo y cantando",escuchar:"Comprobando la letra",video:"Montando el vídeo"}[a.fase];
+  return{p:a.avance,t:`${t}. Quedan unos ${rato(a.quedan)}`};
+}
+const barra=m=>`<div class="barra" role="progressbar" aria-valuenow="${m.p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${m.p}%"></i></div><small>${esc(m.t)}</small>`;
+function pintar(p){
+  const v=p.video, listas=p.versiones.filter(x=>x.estado==="listo"), activo=p.versiones.some(x=>["espera","haciendo"].includes(x.estado))||["espera","haciendo"].includes(v?.estado);
+  const clave=JSON.stringify([p,estado.error_motor]); 
+  if(clave!==pintado){
+    pintado=clave; const foco=document.activeElement?.id, sonando=[...document.querySelectorAll("audio")].find(a=>!a.paused), s=sonando&&{id:sonando.id,t:sonando.currentTime};
+    main.innerHTML=`<h2>${esc(p.titulo)}</h2><p class="entrada">${esc(inicio.estilos[p.estilo]||"")}, ${reloj(p.duracion)}</p>
+    ${estado.error_motor?`<p class="aviso">${esc(estado.error_motor)}</p>`:""}
+    <section style="margin-top:0"><h3>${listas.length>1?"Escucha y elige la que más te guste":"La canción"}</h3><ul class="versiones">${p.versiones.map(x=>`<li><div><h3>Versión ${x.n}</h3><small>${esc(calidad(x))}</small></div><div id="v${x.n}">${
+      x.estado==="listo"?`<audio id="a${x.n}" controls preload="metadata" src="/archivos/${esc(p.id)}/cancion-${x.n}.wav"></audio>`:
+      x.estado==="error"?`<span>${esc(x.error||"Ha fallado.")}</span>`:x.estado==="cancelado"?"Cancelada":"En cola"}</div><div>${
+      x.estado==="listo"?`<button class="secundario" id="b${x.n}" data-video="${x.n}" ${["espera","haciendo"].includes(v?.estado)?"disabled":""}>${v?.version===x.n&&v.estado==="listo"?"Repetir el vídeo":"Hacer el vídeo"}</button>`:""}</div></li>`).join("")}</ul>
+    <div class="acciones"><button class="secundario" id="otra">Cantar otra versión</button>${activo?`<button class="secundario" id="parar">Cancelar</button>`:""}</div></section>
+    ${v?`<section><h3>El vídeo</h3>${v.estado==="listo"?`<video controls preload="metadata" poster="/archivos/${esc(p.id)}/miniatura.jpg?${v.version}" src="/archivos/${esc(p.id)}/video.mp4?${v.version}"></video>
+      <div class="acciones"><a class="secundario" download="${esc(p.id)}.mp4" href="/archivos/${esc(p.id)}/video.mp4">Descargar vídeo</a><a class="secundario" download="${esc(p.id)}-miniatura.jpg" href="/archivos/${esc(p.id)}/miniatura.jpg">Descargar miniatura</a></div>`:
+      v.estado==="error"?`<p class="aviso">${esc(v.error)}</p>`:v.estado==="cancelado"?"<p>Cancelado.</p>":`<div id="video-marcha">En cola</div>`}</section>`:""}
+    ${v?.estado==="listo"?`<section><h3>Para YouTube</h3>${[["Título","titulo"],["Descripción","descripcion"],["Etiquetas","etiquetas"]].map(([n,k])=>`<div class="texto"><span class="rotulo">${n}</span><pre>${esc(p.youtube[k])}</pre><button class="secundario" data-copia="${k}">Copiar</button></div>`).join("")}
+      <ol class="pasos"><li>Entra en <a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio</a> y sube el vídeo descargado.</li><li>Pega el título, la descripción y las etiquetas, y añade la miniatura.</li><li>En «Audiencia» marca «Sí, es contenido creado para niños»: YouTube lo exige.</li></ol></section>`:""}`;
+    if(foco)document.getElementById(foco)?.focus({preventScroll:true});
+    if(s){const a=document.getElementById(s.id); if(a){a.currentTime=s.t; a.play().catch(()=>{})}}
+    main.querySelectorAll("[data-video]").forEach(b=>b.onclick=()=>hacer("video",{n:+b.dataset.video}));
+    $("#otra").onclick=()=>hacer("version",{}); if($("#parar"))$("#parar").onclick=()=>hacer("cancelar",{});
+    main.querySelectorAll("[data-copia]").forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(p.youtube[b.dataset.copia]); b.textContent="Copiado"; setTimeout(()=>b.textContent="Copiar",1600)});
+  }
+  for(const x of p.versiones){const m=marcha("cancion",x.n); if(m)$("#v"+x.n).innerHTML=barra(m)}
+  const m=marcha("video",v?.version); if(m&&$("#video-marcha"))$("#video-marcha").innerHTML=barra(m);
+}
+async function hacer(que,d){quitarAviso(); try{await api(`proyectos/${abierta}/${que}`,d); await refrescar(); if(que==="video")$("#video-marcha")?.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){avisar(e)}}
+
+let antes="";
+async function refrescar(){
+  const id=abierta; estado=await api("estado"); const p=await api("proyectos/"+id); if(id!==abierta)return;
+  pintar(p); const k=JSON.stringify([p.video,p.id]); if(k!==antes){antes=k;listar()}
+}
+async function navegar(){
+  abierta=decodeURIComponent(location.hash.slice(1))||null; pintado=""; quitarAviso(); listar().catch(avisar);
+  if(!abierta)return nueva();
+  main.innerHTML=""; try{await refrescar()}catch(e){main.innerHTML=`<h2>No encuentro esa canción</h2><p>Elige otra de la lista o <a href="#">escribe una nueva</a>.</p>`}
+  main.scrollIntoView();
+}
+let caido=false;
+setInterval(async()=>{if(!abierta||document.hidden)return; try{await refrescar(); if(caido){caido=false;quitarAviso()}}catch(e){caido=true;avisar(e)}},1500);
+addEventListener("hashchange",navegar);
+api("inicio").then(i=>{inicio=i;navegar()}).catch(avisar);
+</script>
+</body>
+</html>
